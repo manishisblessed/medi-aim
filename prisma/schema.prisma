@@ -4,6 +4,8 @@
 
 generator client {
   provider = "prisma-client-js"
+  // native: local dev machine; rhel-openssl-3.0.x: AWS Amplify/Lambda (Amazon Linux 2023)
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {

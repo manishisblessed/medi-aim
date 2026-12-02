@@ -1,0 +1,22 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        # Amplify console env vars exist only at build time. Next.js SSR reads
+        # .env.production at runtime, so copy the server-side vars into it here.
+        # Values never appear in logs or in the client bundle.
+        - env | grep -E '^(DATABASE_URL|AUTH_SECRET|RAZORPAY_|S3_|SHIPROCKET_|SMTP_|EMAIL_FROM|STORE_|NEXT_PUBLIC_)' >> .env.production || true
+        - npx prisma generate
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*
