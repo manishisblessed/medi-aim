@@ -42,8 +42,11 @@ export default function AboutPage() {
     <>
       {/* Hero */}
       <section className="bg-hero-mesh relative overflow-hidden">
-        <div className="pointer-events-none absolute -left-28 top-0 size-80 animate-float rounded-full bg-brand-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 bottom-0 size-72 animate-float-slow rounded-full bg-accent-500/20 blur-3xl" />
+        {/* orbs clipped in their own layer so they don't give this section hidden scroll room */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-28 top-0 size-80 animate-float rounded-full bg-brand-500/20 blur-3xl" />
+          <div className="absolute -right-20 bottom-0 size-72 animate-float-slow rounded-full bg-accent-500/20 blur-3xl" />
+        </div>
         <div className="relative mx-auto max-w-4xl px-4 py-20 text-center">
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent-400">
@@ -126,7 +129,10 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-16">
         <Reveal>
           <div className="bg-hero-mesh relative overflow-hidden rounded-3xl px-8 py-14 text-center">
-            <div className="pointer-events-none absolute -right-16 -top-16 size-64 animate-float rounded-full bg-accent-500/20 blur-3xl" />
+            {/* orb clipped in its own layer so it doesn't give this box hidden scroll room */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute -right-16 -top-16 size-64 animate-float rounded-full bg-accent-500/20 blur-3xl" />
+            </div>
             <h2 className="relative text-3xl font-extrabold tracking-tight text-white">
               Ready to work with us?
             </h2>

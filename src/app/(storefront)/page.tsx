@@ -135,8 +135,11 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-6">
         <Reveal>
           <div className="bg-hero-mesh shine relative overflow-hidden rounded-3xl px-8 py-12 lg:px-14 lg:py-16">
-            <div className="pointer-events-none absolute -right-20 -top-20 size-72 animate-float rounded-full bg-accent-500/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 left-1/4 size-72 animate-float-slow rounded-full bg-brand-500/25 blur-3xl" />
+            {/* orbs clipped in their own layer so they don't give this box hidden scroll room */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute -right-20 -top-20 size-72 animate-float rounded-full bg-accent-500/20 blur-3xl" />
+              <div className="absolute -bottom-24 left-1/4 size-72 animate-float-slow rounded-full bg-brand-500/25 blur-3xl" />
+            </div>
             <div className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">
                 <span className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-400">
@@ -202,12 +205,19 @@ export default async function HomePage() {
       {brands.length > 0 && (
         <section className="mx-auto max-w-7xl overflow-hidden px-4 py-16">
           <SectionHeading eyebrow="Featured brands" title="Brands You Can Rely On" />
-          <div className="relative mt-8 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-            <div className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]">
+          {/* The strip uses overflow-clip, which can't be scrolled, so focusing an off-screen logo
+              can't shift it; the section's overflow-hidden is just a fallback for older browsers.
+              With a logo keyboard-focused, the strip stops at its start and becomes scrollable so
+              the browser can show that logo. The second copy exists only for the seamless loop:
+              no tab stops, hidden from screen readers. */}
+          <div className="relative mt-8 overflow-clip has-focus-visible:overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+            <div className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused] has-focus-visible:animate-none">
               {[...brands, ...brands].map((b, i) => (
                 <Link
                   key={`${b.id}-${i}`}
                   href={`/shop?brand=${b.slug}`}
+                  aria-hidden={i >= brands.length || undefined}
+                  tabIndex={i >= brands.length ? -1 : undefined}
                   className="card-lift flex h-20 w-44 shrink-0 items-center justify-center rounded-2xl border border-slate-100 bg-white px-6 shadow-soft"
                 >
                   {b.logoUrl ? (

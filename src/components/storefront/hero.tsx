@@ -35,8 +35,8 @@ export function Hero() {
 
   return (
     <section className="bg-hero-mesh relative overflow-hidden">
-      {/* animated gradient orbs */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* animated gradient orbs, clipped in this layer so they don't give the section hidden scroll room */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-32 -top-32 size-96 animate-float rounded-full bg-brand-500/25 blur-3xl" />
         <div className="absolute -right-24 top-1/3 size-80 animate-float-slow rounded-full bg-accent-500/20 blur-3xl" />
         <div className="absolute bottom-0 left-1/3 size-72 animate-float rounded-full bg-brand-400/15 blur-3xl [animation-delay:2s]" />

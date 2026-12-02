@@ -40,8 +40,11 @@ export default async function B2BLandingPage() {
     <>
       {/* Hero */}
       <section className="bg-hero-mesh relative overflow-hidden">
-        <div className="pointer-events-none absolute -left-32 top-10 size-96 animate-float rounded-full bg-brand-500/25 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 bottom-0 size-80 animate-float-slow rounded-full bg-accent-500/20 blur-3xl" />
+        {/* orbs clipped in their own layer so they don't give this section hidden scroll room */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-32 top-10 size-96 animate-float rounded-full bg-brand-500/25 blur-3xl" />
+          <div className="absolute -right-20 bottom-0 size-80 animate-float-slow rounded-full bg-accent-500/20 blur-3xl" />
+        </div>
         <div className="relative mx-auto max-w-5xl px-4 py-20 text-center lg:py-28">
           <Reveal>
             <span className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-400">

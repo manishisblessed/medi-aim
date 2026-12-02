@@ -3,10 +3,14 @@ import { Stethoscope, ArrowLeft } from "lucide-react";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-section-soft relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10">
-      {/* ambient gradient orbs */}
-      <div className="pointer-events-none absolute -left-40 -top-40 size-125 animate-float rounded-full bg-brand-200/40 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 size-125 animate-float-slow rounded-full bg-teal-100/50 blur-3xl" />
+    <div className="bg-section-soft relative flex min-h-screen flex-col items-center justify-center px-4 py-10">
+      {/* Ambient gradient orbs, clipped in their own layer. They used to overflow the page
+          container itself, which made it an internally scrollable box: the browser could
+          scroll it, shifting the page up and leaving a blank strip at the bottom. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-40 -top-40 size-125 animate-float rounded-full bg-brand-200/40 blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 size-125 animate-float-slow rounded-full bg-teal-100/50 blur-3xl" />
+      </div>
 
       <Link
         href="/"
