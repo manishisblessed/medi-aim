@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ShoppingCart, ArrowRight, ShieldCheck, AlertTriangle, ImageOff } from "lucide-react";
-import { computeCartTotals, FREE_SHIPPING_ABOVE } from "@/lib/cart";
+import { computeCartTotals } from "@/lib/cart";
 import { formatINR } from "@/lib/utils";
 import { CartQtyStepper, RemoveCartItem, CouponForm } from "@/components/storefront/cart-controls";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -28,7 +28,7 @@ export default async function CartPage() {
     );
   }
 
-  const freeShipRemaining = FREE_SHIPPING_ABOVE - (totals.subtotalExTax + totals.tax - totals.discount);
+  const freeShipRemaining = totals.freeShippingAbove - (totals.subtotalExTax + totals.tax - totals.discount);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
@@ -142,7 +142,7 @@ export default async function CartPage() {
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-brand-600 to-accent-400 transition-all duration-700"
                     style={{
-                      width: `${Math.min(((totals.subtotalExTax + totals.tax - totals.discount) / FREE_SHIPPING_ABOVE) * 100, 100)}%`,
+                      width: `${Math.min(((totals.subtotalExTax + totals.tax - totals.discount) / totals.freeShippingAbove) * 100, 100)}%`,
                     }}
                   />
                 </div>

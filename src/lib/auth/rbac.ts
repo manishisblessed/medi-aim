@@ -26,6 +26,7 @@ const AREA_ACCESS: Record<string, Role[]> = {
   cms: ["SUPER_ADMIN", "ADMIN", "PRODUCT_MANAGER"],
   staff: ["SUPER_ADMIN"],
   settings: ["SUPER_ADMIN", "ADMIN"],
+  audit: ["SUPER_ADMIN", "ADMIN"],
 };
 
 export function isStaff(role: Role): boolean {

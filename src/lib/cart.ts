@@ -4,6 +4,7 @@ import { cache } from "react";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 import { resolvePrice, splitGst, type PriceContext } from "@/lib/pricing";
+import { getShippingConfig } from "@/lib/settings";
 import type { B2BPriceList } from "@prisma/client";
 
 export const CART_COOKIE = "aim_cart";
@@ -62,6 +63,7 @@ export interface CartTotals {
   shipping: number;
   total: number;
   couponCode: string | null;
+  freeShippingAbove: number; // paise, admin-configurable
   lines: {
     itemId: string;
     productId: string;
@@ -84,8 +86,7 @@ export interface CartTotals {
   issues: string[];
 }
 
-export const FREE_SHIPPING_ABOVE = 200000; // ₹2,000 in paise
-export const FLAT_SHIPPING = 9900; // ₹99
+// Defaults live in settings.ts; admin can override via the settings table.
 
 export async function computeCartTotals(): Promise<CartTotals> {
   const cart = await getCart();
@@ -179,8 +180,9 @@ export async function computeCartTotals(): Promise<CartTotals> {
     }
   }
 
+  const { freeShippingAbove, flatShipping } = await getShippingConfig();
   const afterDiscount = subtotalInclTax - discount;
-  const shipping = afterDiscount >= FREE_SHIPPING_ABOVE || lines.length === 0 ? 0 : FLAT_SHIPPING;
+  const shipping = afterDiscount >= freeShippingAbove || lines.length === 0 ? 0 : flatShipping;
   const total = afterDiscount + shipping;
 
   return {
@@ -191,6 +193,7 @@ export async function computeCartTotals(): Promise<CartTotals> {
     shipping,
     total,
     couponCode,
+    freeShippingAbove,
     lines,
     issues,
   };

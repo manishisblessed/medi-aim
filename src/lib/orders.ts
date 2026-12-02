@@ -50,7 +50,7 @@ export async function reserveStock(
 }
 
 /** Convert reservations into actual stock deduction (on payment capture / COD confirm). */
-async function commitStock(tx: Tx, orderId: string, orderNumber: string): Promise<void> {
+export async function commitStock(tx: Tx, orderId: string, orderNumber: string): Promise<void> {
   const items = await tx.orderItem.findMany({ where: { orderId } });
   for (const item of items) {
     let remaining = item.quantity;
