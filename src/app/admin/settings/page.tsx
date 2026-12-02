@@ -51,7 +51,7 @@ export default async function AdminSettingsPage() {
       name: "Email (SMTP)",
       icon: Mail,
       ok: Boolean(process.env.SMTP_HOST && process.env.SMTP_USER),
-      detail: "SMTP_HOST · SMTP_PORT · SMTP_USER · SMTP_PASS",
+      detail: "SMTP_HOST · SMTP_PORT · SMTP_USER · SMTP_PASSWORD",
     },
   ];
 
