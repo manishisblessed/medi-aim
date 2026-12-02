@@ -10,7 +10,11 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  // Runtime connection. On Supabase use the transaction pooler (port 6543)
+  // with ?pgbouncer=true&connection_limit=1 for serverless hosts.
   url      = env("DATABASE_URL")
+  // CLI-only (migrate/seed). On Supabase use the session pooler (port 5432).
+  directUrl = env("DIRECT_URL")
 }
 
 // ─────────────────────────────── AUTH & USERS ───────────────────────────────

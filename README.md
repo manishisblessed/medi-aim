@@ -7,7 +7,7 @@ instruments, medical/hospital/diagnostic equipment, consumables and disposables.
 | --- | --- |
 | Framework | Next.js 16 (App Router, Server Actions, Turbopack) + TypeScript |
 | Styling | Tailwind CSS v4, motion/react animations, lucide icons, sonner toasts |
-| Database | PostgreSQL (Neon-compatible) via Prisma 6 |
+| Database | PostgreSQL (Supabase-compatible) via Prisma 6 |
 | Auth | JWT sessions (jose), bcryptjs, role-based access (8 roles) |
 | Payments | Razorpay (server-side orders, signature verification, idempotent webhooks, refunds) + configurable COD |
 | Shipping | Shiprocket behind a swappable `ShippingProvider` interface |
@@ -54,16 +54,26 @@ Demo coupons: `WELCOME10` (B2C, 10% up to ₹500, min ₹1,000) · `BULK5` (B2B,
 
 ## Production deployment
 
-### 1. Database — Neon (or any PostgreSQL)
+### 1. Database — Supabase (or any PostgreSQL)
 
-1. Create a Neon project → copy the **pooled** connection string.
-2. Set `DATABASE_URL=postgresql://…?sslmode=require`.
-3. Apply migrations and seed:
+1. Create a project at supabase.com (pick the region closest to your host, e.g. Mumbai)
+   and note the database password you set.
+2. Open **Connect** in the project dashboard and copy two strings:
+   - **Transaction pooler** (port `6543`) → this is the app's `DATABASE_URL`; append
+     `?pgbouncer=true&connection_limit=1`
+   - **Session pooler** (port `5432`) → this is `DIRECT_URL`, used only by Prisma CLI
+     for migrations and seeding
+   (Avoid the "direct" `db.<ref>.supabase.co` host — it is IPv6-only, which many
+   networks and serverless hosts cannot reach.)
+3. Apply migrations and seed from your machine with both URLs set:
 
    ```bash
-   npm run db:migrate   # prisma migrate deploy
+   npm run db:migrate   # prisma migrate deploy (uses DIRECT_URL)
    npm run db:seed      # set SEED_ADMIN_EMAIL + SEED_ADMIN_PASSWORD first
    ```
+
+Note: Supabase free-tier projects pause after a week of inactivity — resume them from
+the dashboard, or upgrade for an always-on database.
 
 ### 2. Application host (Vercel or any Node host)
 
